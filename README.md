@@ -1,51 +1,41 @@
-#Here is a short, ready-to-paste README for your `it-log-automation` repo, based on what’s actually in the codebase.
+<h1 align="center">🖥️ IT Log Automation</h1>
 
----
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" alt="Python"></a>
+  <a href="https://flask.palletsprojects.com/"><img src="https://img.shields.io/badge/Flask-2.x-000000?logo=flask&logoColor=white" alt="Flask"></a>
+  <a href="https://flask-login.readthedocs.io/"><img src="https://img.shields.io/badge/Flask--Login-Auth-000000" alt="Flask-Login"></a>
+  <a href="https://www.sqlite.org/"><img src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white" alt="SQLite"></a>
+  <img src="https://img.shields.io/badge/status-active-brightgreen" alt="Status">
+</p>
 
-# IT Log Automation 🖥️
-
-A lightweight **IT support dashboard** built with Flask and SQLite, designed to help IT specialists log incidents, track open issues, and access commonly used tools and spreadsheets from one place.
+<p align="center">
+  A lightweight <b>IT support dashboard</b> built with Flask and SQLite, designed for IT specialists to log incidents, track open issues, and access commonly used tools and spreadsheets from one secure, centralized hub.
+</p>
 
 ## 📌 What It Does
 
-- **Secure Login** – Session-based authentication using Flask-Login and hashed passwords (SQLite user store).
-- **Dashboard** – At-a-glance stats: total logs, open issues, resolution rate, and Excel export count.
+- **Secure Authentication** – Session-based login system using Flask-Login and hashed passwords (Werkzeug).
+- **Dashboard Overview** – At-a-glance stats including total logs, open issues, resolution rate, and Excel export counts.
 - **Log Entry** – Submit new IT incidents (name + issue) directly from the dashboard.
 - **Tool Links** – Quick access to ticketing, monitoring, Active Directory, VPN, and team trackers (SharePoint links).
 - **Trackers** – Shortcuts to WFH kit assets, internal inventory, and IT Naga dashboard.
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack & Frameworks
 
-- **Backend:** Python (Flask)
-- **Auth:** Flask-Login + Werkzeug password hashing
-- **Database:** SQLite (`users.db`)
-- **Frontend:** HTML/Jinja2 templates with a dark dashboard UI
+| Layer | Tool / Framework |
+|---|---|
+| **Backend Framework** | Flask (Python) |
+| **Authentication** | Flask-Login, Werkzeug Security (password hashing) |
+| **Database** | SQLite (`users.db`) |
+| **Frontend Templates** | HTML5, Jinja2 |
+| **Styling** | Custom CSS (`static/` folder) |
+| **Environment** | Python 3.x, Virtualenv |
 
 ## 🚀 Getting Started
 
+### Prerequisites
+
+Ensure you have Python installed, then install the required packages:
+
 ```bash
-# 1. Install dependencies
 pip install -r requirements.txt
-
-# 2. Create the database and your admin account
-python init_db.py
-
-# 3. Run the app
-python app.py
-```
-
-Then open `http://127.0.0.1:5000` and log in with the account you created.
-
-> **Note:** The `/submit` route currently prints log data to the console and returns a confirmation. You’ll want to wire it to a `logs` table or your preferred storage for production use.
-
-## 📁 Project Structure
-
-```
-├── app.py            # Flask app, routes, auth logic
-├── init_db.py        # Creates users.db and admin account
-├── requirements.txt
-├── templates/
-│   ├── login.html
-│   ├── index.html    # Main dashboard
-│   └── tools.html    # Tool links & trackers
-└── static/           # CSS / assets
